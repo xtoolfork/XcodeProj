@@ -27,10 +27,13 @@ enum BuildFileAttributesMapping {
         // `Required` is the default linkage; Xcode sometimes writes it out explicitly, and the JSON
         // schema only has `is-weak`, so the token is accepted on decode and dropped on encode.
         static let required = "Required"
+        // `Project` is the default header visibility (neither public nor private); CocoaPods
+        // writes it out explicitly. Accepted on decode and dropped on encode, like `Required`.
+        static let project = "Project"
 
         static let all: Set<String> = [
             `public`, `private`, weak, codeSignOnCopy, removeHeadersOnCopy, client, server, noCodeGeneration,
-            codegen, publicCodegen, privateCodegen, projectCodegen, required,
+            codegen, publicCodegen, privateCodegen, projectCodegen, required, project,
         ]
     }
 

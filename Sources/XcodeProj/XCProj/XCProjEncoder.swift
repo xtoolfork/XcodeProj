@@ -868,7 +868,9 @@ extension XCProjEncoder {
             return try .copy(XCSchema.CopyFilesBuildPhaseProperties(
                 objectID: base.objectID,
                 name: base.name,
-                bundleBasePath: CopyFilesDestinationMapping.bundleBasePath(for: phase.dstSubfolderSpec),
+                bundleBasePath: CopyFilesDestinationMapping.bundleBasePath(
+                    for: phase.dstSubfolderSpec ?? CopyFilesDestinationMapping.subFolder(for: phase.dstSubfolder)
+                ),
                 relativePath: phase.dstPath ?? "",
                 scope: phase.runOnlyForDeploymentPostprocessing ? .install : .always
             ))

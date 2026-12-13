@@ -27,7 +27,7 @@ extension XCSchema.FilePath {
         // `FilePath` refuses a leading `/` or `~` unless the base is `.absolute`, and refuses an
         // absolute path with any other base. Reconcile the two rather than throwing, because a
         // `PBXFileElement` is free to hold that combination.
-        let looksAbsolute = path.hasPrefix("/") || path.hasPrefix("~")
+        let looksAbsolute = XCSchema.FilePath.isAbsolute(path)
         if looksAbsolute, base != .absolute {
             return try XCSchema.FilePath(base: .absolute, path: path)
         }

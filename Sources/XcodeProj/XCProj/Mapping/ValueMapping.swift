@@ -129,6 +129,28 @@ enum CopyFilesDestinationMapping {
         return match.1
     }
 
+    /// Converts the named `dstSubfolder` that newer Xcode writes instead of `dstSubfolderSpec`
+    /// (e.g. `dstSubfolder = PlugIns;`). Names without a numeric equivalent are rejected.
+    static func subFolder(for dstSubfolder: PBXCopyFilesBuildPhase.DstSubfolder?) throws -> PBXCopyFilesBuildPhase.SubFolder? {
+        guard let dstSubfolder else { return nil }
+        switch dstSubfolder {
+        case .absolutePath: return .absolutePath
+        case .productsDirectory: return .productsDirectory
+        case .wrapper: return .wrapper
+        case .executables: return .executables
+        case .resources: return .resources
+        case .javaResources: return .javaResources
+        case .frameworks: return .frameworks
+        case .sharedFrameworks: return .sharedFrameworks
+        case .sharedSupport: return .sharedSupport
+        case .plugins: return .plugins
+        case .other, .product, PBXCopyFilesBuildPhase.DstSubfolder.none:
+            throw XCProjError.unsupportedCopyFilesDestination(String(describing: dstSubfolder))
+        case .unknown(let name):
+            throw XCProjError.unsupportedCopyFilesDestination(name)
+        }
+    }
+
     /// Converts a `dstSubfolderSpec` into a schema bundle base path.
     static func bundleBasePath(for subFolder: PBXCopyFilesBuildPhase.SubFolder?) throws -> XCSchema.BundleBasePath? {
         guard let subFolder, subFolder != .absolutePath else { return nil }
